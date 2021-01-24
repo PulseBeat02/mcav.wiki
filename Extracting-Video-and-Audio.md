@@ -34,8 +34,9 @@ If you would like to use this method asynchronously (which is STRONGLY recommend
 ```java
 YoutubeExtraction extraction = new YoutubeExtraction(youtubeUrl, directory); // extractor is a class which implements the AbstractVideoExtractor class
 ExecutorService executor = Executors.newCachedThreadPool();
-CompletableFuture.runAsync(() -> new AsyncVideoExtraction(extraction).extractAudio(), executor);
-CompletableFuture.runAsync(() -> new AsyncVideoExtraction(extraction).downloadVideo(), executor);
+AsyncVideoExtraction async = new AsyncVideoExtraction(extraction);
+CompletableFuture.runAsync(() -> async.extractAudio(), executor);
+CompletableFuture.runAsync(() -> async.downloadVideo(), executor);
 ```
 
 ## Creating Your Own Extractor Class
