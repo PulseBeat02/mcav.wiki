@@ -14,7 +14,16 @@ In order to extract the audio, call the `extractAudio()` method and the audio fi
 
 You can override two methods in the class `onVideoDownload()` and `onAudioExtraction()`. These methods are called before the video download and audio extraction so it may be useful for you to use when trying to prepare for another task. Example usage can be found here:
 ```java
-YoutubeExtraction extraction = new YoutubeExtraction("https://www.youtube.com/watch?v=b-Cr0EWwaTk", "C:\\videofiles");
+YoutubeExtraction extraction = new YoutubeExtraction("https://www.youtube.com/watch?v=b-Cr0EWwaTk", "C:\\videofiles") {
+       @Override
+       public void onVideoDownload() {
+           System.out.println("Video is Downloading!");
+       }
+       @Override
+       public void onAudioExtraction() {
+           System.out.println("Audio is being extracted from Video!");
+       }      
+};
 extraction.downloadVideo();
 extraction.extractAudio();
 ```
