@@ -30,14 +30,7 @@ extraction.extractAudio();
 
 ## Asynchronous Programming
 
-If you would like to use this method asynchronously (which is STRONGLY recommended), you should take advantage of the `AsyncVideoExtraction` class in order to use a CompletableFuture to perform tasks asynchronously. It is based on the user on which Executor they choose when executing the task. As for a code example, one can be found here:
-```java
-YoutubeExtraction extraction = new YoutubeExtraction(youtubeUrl, directory); // extractor is a class which implements the AbstractVideoExtractor class
-ExecutorService executor = Executors.newCachedThreadPool();
-AsyncVideoExtraction async = new AsyncVideoExtraction(extraction);
-CompletableFuture.runAsync(() -> async.extractAudio(), executor);
-CompletableFuture.runAsync(() -> async.downloadVideo(), executor);
-```
+If you would like to use this method asynchronously (which is STRONGLY recommended), you should take advantage of the `AsyncVideoExtraction` class in order to use a CompletableFuture to perform tasks asynchronously. It is based on the user on which Executor they choose when executing the task. As for a code example, ones can be found in the concurrent package.
 
 ## Creating Your Own Extractor Class
 
